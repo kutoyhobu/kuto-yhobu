@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuto Yhobu | Portfolio</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;cursor:none}
+body{background:#0a0a0a;color:white;overflow-x:hidden}
+
+/* Animated Background */
+canvas{
+ position:fixed;
+ top:0;
+ left:0;
+ z-index:-1;
+}
+
+/* Cursor */
+.cursor{
+ width:18px;height:18px;border:2px solid #00ffff;border-radius:50%;
+ position:fixed;pointer-events:none;transform:translate(-50%,-50%);
+}
+
+header{
+ display:flex;justify-content:space-between;padding:20px 50px;
+ background:rgba(0,0,0,0.5);backdrop-filter:blur(10px);
+ position:sticky;top:0;
+}
+
+nav a{
+ margin:0 15px;color:white;text-decoration:none;transition:.3s
+}
+nav a:hover{color:#00ffff}
+
+section{padding:100px 50px;text-align:center}
+
+h1{
+ font-size:3rem;
+ background:linear-gradient(90deg,#00ffff,#00ffcc);
+ -webkit-background-clip:text;
+ color:transparent;
+}
+
+.card{
+ background:#111;padding:20px;border-radius:20px;margin:20px auto;
+ max-width:500px;transition:.4s
+}
+.card:hover{
+ transform:translateY(-10px);
+ box-shadow:0 0 30px #00ffff;
+}
+
+.projects{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px
+}
+
+img{
+ border-radius:50%;border:3px solid #00ffff;margin:20px auto;display:block
+}
+
+a{color:#00ffff}
+
+button{
+ padding:10px 20px;border:none;border-radius:10px;
+ background:#00ffff;color:black;cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+<div class="cursor" id="cursor"></div>
+
+<header>
+<h2>Kuto Yhobu</h2>
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#projects">Projects</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section id="home">
+<h1 id="typing"></h1>
+<img src="WhatsApp Image 2026-04-15 at 9.16.23 AM.jpeg" width="160">
+<p>BCA Student | Creative Web Developer</p>
+</section>
+
+<section id="about">
+<h2>About Me</h2>
+<div class="card">
+<p>I create modern, interactive, and visually unique websites using HTML, CSS, and JavaScript. I love building cool UI and experimenting with creative designs.</p>
+</div>
+
+<div class="card">
+<h3>Skills</h3>
+<p>HTML • CSS • JavaScript</p>
+</div>
+
+<div class="card">
+<h3>Hobbies</h3>
+<p>Music 🎵 Guitar 🎸 Anime 🎌 Basketball 🏀 Drawing ✏️</p>
+</div>
+</section>
+
+<section id="inspiration">
+<h2>What Inspired Me</h2>
+<div class="card">
+<p>My interest in BCA started from curiosity about how websites and apps actually work. I was always interested in technology, gaming, and digital creativity. Over time, I realized I wanted to build things on my own — not just use them. That’s what pushed me to choose BCA and start learning web development.</p>
+<p>I enjoy turning ideas into real projects, experimenting with designs, and improving my skills step by step. My goal is to become a skilled developer who can create modern, useful, and creative digital experiences.</p>
+</div>
+</section>
+
+<section id="projects">
+<h2>Projects</h2>
+<div class="projects">
+<div class="card"><h3>Portfolio</h3><p>Modern animated personal site</p></div>
+<div class="card"><h3>To-Do App</h3><p>Task manager with JS</p></div>
+<div class="card"><h3>Weather App</h3><p>Live API weather</p></div>
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<div class="card">
+<p>Email: <a href="mailto:kutoyhobu@gmail.com">kutoyhobu@gmail.com</a></p>
+<p>GitHub: <a href="https://github.com/kutoyhobu" target="_blank">kutoyhobu</a></p>
+</div>
+</section>
+
+<footer>
+<p>© 2026 Kuto Yhobu</p>
+</footer>
+
+<script>
+// Typing Effect
+const text = "Hi, I'm Kuto Yhobu";
+let i=0;
+function type(){
+ if(i<text.length){
+  document.getElementById('typing').innerHTML+=text.charAt(i);
+  i++;setTimeout(type,70);
+ }
+}
+type();
+
+// Cursor
+const cursor=document.getElementById('cursor');
+document.addEventListener('mousemove',e=>{
+ cursor.style.left=e.clientX+'px';
+ cursor.style.top=e.clientY+'px';
+});
+
+// Animated Background
+const canvas=document.getElementById('bg');
+const ctx=canvas.getContext('2d');
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+for(let i=0;i<100;i++){
+ particles.push({
+  x:Math.random()*canvas.width,
+  y:Math.random()*canvas.height,
+  vx:Math.random()*1-0.5,
+  vy:Math.random()*1-0.5
+ });
+}
+
+function animate(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ ctx.fillStyle='#00ffff';
+ particles.forEach(p=>{
+  p.x+=p.vx;
+  p.y+=p.vy;
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,2,0,Math.PI*2);
+  ctx.fill();
+
+  if(p.x<0||p.x>canvas.width)p.vx*=-1;
+  if(p.y<0||p.y>canvas.height)p.vy*=-1;
+ });
+ requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
